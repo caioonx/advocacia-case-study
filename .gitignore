@@ -1,0 +1,21 @@
+# Arquivos originais com dados reais do cliente — NUNCA commitar
+*-elementor.html
+rodrigues-macena-*.html
+RUNBOOK*.txt
+rodrigues-macena-projeto.zip
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# OS
+Thumbs.db
+desktop.ini

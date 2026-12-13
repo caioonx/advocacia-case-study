@@ -1,0 +1,1785 @@
+<!--
+============================================================
+  RODRIGUES MACENA — Landing Direito do Passageiro Aéreo
+  VERSÃO ELEMENTOR (Custom HTML Widget)
+  ------------------------------------------------------------
+  COMO USAR:
+  1) No Elementor, crie uma nova página em branco (Template: Elementor Canvas
+     pra esconder o header/footer do tema; ou Elementor Full Width se quiser
+     manter o header do tema acima desta landing).
+  2) Arraste UM widget "HTML" (Custom HTML) e cole TODO este código.
+  3) Publique. Pronto.
+
+  OBSERVAÇÕES:
+  - Todo o CSS está scopado dentro de .rm-aereo para não vazar pro tema.
+  - Não há <html>, <head>, <body> — só conteúdo.
+  - Fontes Google são carregadas via @import no <style>.
+  - O JS está no final, isolado por IIFE pra não conflitar com jQuery/WP.
+  - Se o header do tema WordPress ficar visível por cima, use o template
+     "Elementor Canvas" nas configurações da página.
+============================================================
+-->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+/* =========================================================
+   RODRIGUES MACENA — Direito do Passageiro Aéreo
+   Todos os estilos scopados sob .rm-aereo
+   ========================================================= */
+.rm-aereo {
+  --navy-950: #0a1628;
+  --navy-900: #0f1f3a;
+  --navy-800: #142a4f;
+  --navy-700: #1c3a6e;
+  --navy-600: #2b4f8e;
+  --navy-100: #e6edf7;
+  --navy-50:  #f4f7fc;
+  --gold-500: #c9a961;
+  --gold-400: #d8bd80;
+  --gold-100: #f5ecd3;
+  --ink:      #0a1628;
+  --ink-soft: #3d4a63;
+  --muted:    #6b7891;
+  --line:     #dde4ee;
+  --bg:       #ffffff;
+  --bg-soft:  #f7f9fc;
+  --whats-green: #25d366;
+  --whats-green-dark: #128c7e;
+  --rm-shadow-sm: 0 1px 2px rgba(10,22,40,.06), 0 1px 1px rgba(10,22,40,.04);
+  --rm-shadow-md: 0 8px 24px -8px rgba(10,22,40,.18), 0 2px 6px rgba(10,22,40,.06);
+  --rm-shadow-lg: 0 24px 60px -20px rgba(10,22,40,.35), 0 8px 20px -8px rgba(10,22,40,.18);
+  --rm-container: 1200px;
+  --rm-radius: 4px;
+  --rm-radius-lg: 8px;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(.2,.7,.2,1);
+
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reset escopado para sobrescrever resets agressivos de temas WP */
+.rm-aereo,
+.rm-aereo *,
+.rm-aereo *::before,
+.rm-aereo *::after { box-sizing: border-box; }
+.rm-aereo h1, .rm-aereo h2, .rm-aereo h3, .rm-aereo h4,
+.rm-aereo p, .rm-aereo ul, .rm-aereo ol, .rm-aereo figure,
+.rm-aereo blockquote { margin: 0; padding: 0; }
+.rm-aereo ul { list-style: none; }
+.rm-aereo img { max-width: 100%; display: block; height: auto; }
+.rm-aereo a { color: inherit; text-decoration: none; }
+.rm-aereo button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.rm-aereo input,
+.rm-aereo select,
+.rm-aereo textarea { font-family: inherit; color: inherit; }
+
+.rm-aereo .rm-container {
+  width: 100%;
+  max-width: var(--rm-container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ====================== TYPOGRAPHY ====================== */
+.rm-aereo h1,
+.rm-aereo h2,
+.rm-aereo h3,
+.rm-aereo h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.rm-aereo h1 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 400; }
+.rm-aereo h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 500; }
+.rm-aereo h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 500; }
+.rm-aereo p { color: var(--ink-soft); }
+
+.rm-aereo .rm-eyebrow {
+  font-family: var(--font-body);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-500);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.rm-aereo .rm-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--gold-500);
+}
+.rm-aereo .rm-section-title { margin-top: 14px; margin-bottom: 18px; }
+.rm-aereo .rm-section-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--navy-700);
+}
+
+/* ====================== BUTTONS ====================== */
+.rm-aereo .rm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 30px;
+  font-family: var(--font-body);
+  font-size: .92rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  border-radius: var(--rm-radius);
+  transition: all .3s var(--ease);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  text-decoration: none !important;
+  line-height: 1;
+}
+.rm-aereo .rm-btn-primary {
+  background: var(--whats-green);
+  color: #fff !important;
+  box-shadow: 0 6px 18px -6px rgba(37,211,102,.55);
+}
+.rm-aereo .rm-btn-primary:hover {
+  background: var(--whats-green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(37,211,102,.55);
+  color: #fff !important;
+}
+.rm-aereo .rm-btn-outline {
+  background: transparent;
+  color: var(--navy-900) !important;
+  border-color: var(--navy-900);
+}
+.rm-aereo .rm-btn-outline:hover {
+  background: var(--navy-900);
+  color: #fff !important;
+}
+.rm-aereo .rm-btn-light {
+  background: #fff;
+  color: var(--navy-900) !important;
+}
+.rm-aereo .rm-btn-light:hover {
+  background: var(--gold-500);
+  color: #fff !important;
+}
+.rm-aereo .rm-btn svg { width: 18px; height: 18px; }
+
+/* ====================== HEADER ====================== */
+.rm-aereo .rm-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(255,255,255,.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  z-index: 9999;
+  transition: all .3s var(--ease);
+}
+.rm-aereo .rm-header.scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: var(--rm-shadow-sm);
+}
+.rm-aereo .rm-header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 78px;
+  gap: 32px;
+}
+.rm-aereo .rm-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+.rm-aereo .rm-logo-mark {
+  width: 44px; height: 44px;
+  border: 1px solid var(--navy-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--navy-900);
+  font-size: 1.1rem;
+  letter-spacing: -.04em;
+}
+.rm-aereo .rm-logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.rm-aereo .rm-logo-text strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--navy-900);
+  letter-spacing: -.01em;
+}
+.rm-aereo .rm-logo-text span {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rm-aereo .rm-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  justify-self: center;
+}
+.rm-aereo .rm-nav a {
+  font-size: .88rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1;
+  padding: 8px 0;
+  white-space: nowrap;
+  transition: color .2s var(--ease);
+  position: relative;
+}
+.rm-aereo .rm-nav a:hover { color: var(--navy-700); }
+.rm-aereo .rm-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: var(--gold-500);
+  transition: width .3s var(--ease);
+}
+.rm-aereo .rm-nav a:hover::after { width: 100%; }
+.rm-aereo .rm-header-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-self: end;
+}
+.rm-aereo .rm-header .rm-btn { padding: 12px 22px; font-size: .82rem; }
+
+.rm-aereo .rm-menu-toggle {
+  display: none;
+  width: 40px; height: 40px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.rm-aereo .rm-menu-toggle span {
+  width: 22px; height: 1.5px;
+  background: var(--navy-900);
+  transition: all .3s var(--ease);
+}
+.rm-aereo .rm-menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.rm-aereo .rm-menu-toggle.open span:nth-child(2) { opacity: 0; }
+.rm-aereo .rm-menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ====================== HERO ====================== */
+.rm-aereo .rm-hero {
+  position: relative;
+  padding: 160px 0 100px;
+  background:
+    radial-gradient(ellipse at top left, rgba(28,58,110,.04), transparent 50%),
+    linear-gradient(180deg, #fafbfd 0%, #ffffff 100%);
+  overflow: hidden;
+}
+.rm-aereo .rm-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: -200px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(28,58,110,.06), transparent 65%);
+  pointer-events: none;
+}
+.rm-aereo .rm-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+.rm-aereo .rm-hero-copy { animation: rmFadeUp .9s var(--ease) both; }
+.rm-aereo .rm-hero h1 { margin: 24px 0 28px; }
+.rm-aereo .rm-hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--navy-700);
+  display: block;
+}
+.rm-aereo .rm-hero-lead {
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+  max-width: 540px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+.rm-aereo .rm-hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.rm-aereo .rm-hero-trust {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+.rm-aereo .rm-trust-item { display: flex; flex-direction: column; gap: 4px; }
+.rm-aereo .rm-trust-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+.rm-aereo .rm-trust-num sup {
+  font-size: 1rem;
+  color: var(--gold-500);
+  vertical-align: super;
+  margin-left: 2px;
+}
+.rm-aereo .rm-trust-label {
+  font-size: .8rem;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.rm-aereo .rm-hero-visual {
+  position: relative;
+  animation: rmFadeUp 1.1s .15s var(--ease) both;
+}
+.rm-aereo .rm-hero-img-wrap {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: var(--navy-100);
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: var(--rm-shadow-lg);
+}
+.rm-aereo .rm-hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.rm-aereo .rm-hero-img-wrap:hover img { transform: scale(1.04); }
+.rm-aereo .rm-hero-img-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(10,22,40,.45));
+  pointer-events: none;
+}
+.rm-aereo .rm-hero-reviews-link {
+  position: absolute;
+  bottom: 24px;
+  left: -24px;
+  width: 340px;
+  text-decoration: none;
+  display: block;
+  transition: transform .3s var(--ease);
+}
+.rm-aereo .rm-hero-reviews-link:hover { transform: translateY(-3px); }
+.rm-aereo .rm-hero-reviews {
+  background: var(--navy-900);
+  color: #fff;
+  padding: 20px 22px;
+  box-shadow: var(--rm-shadow-md);
+  border-left: 3px solid var(--gold-500);
+}
+.rm-aereo .rm-hero-reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.rm-aereo .rm-hero-reviews-stars {
+  color: var(--gold-400);
+  font-size: 14px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.rm-aereo .rm-hero-reviews-badge {
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.rm-aereo .rm-hero-reviews-badge svg {
+  width: 12px;
+  height: 12px;
+}
+.rm-aereo .rm-hero-reviews-track {
+  position: relative;
+  height: 118px;
+}
+.rm-aereo .rm-hero-review {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .8s var(--ease);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.rm-aereo .rm-hero-review.active { opacity: 1; }
+.rm-aereo .rm-hero-review p {
+  color: rgba(255,255,255,.92);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 400;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rm-aereo .rm-hero-review-author {
+  font-size: 11px;
+  color: rgba(255,255,255,.5);
+  margin-top: 8px;
+  font-style: normal;
+  font-family: var(--font-body);
+  letter-spacing: .03em;
+}
+.rm-aereo .rm-hero-decoration {
+  position: absolute;
+  top: -28px; right: -28px;
+  width: 100px; height: 100px;
+  border: 1px solid var(--gold-500);
+  z-index: -1;
+}
+
+/* ====================== SECTION BASE ====================== */
+.rm-aereo .rm-section { padding: 100px 0; position: relative; }
+.rm-aereo .rm-section-head {
+  max-width: 720px;
+  margin: 0 auto 64px;
+  text-align: center;
+}
+.rm-aereo .rm-section-head p { margin-top: 16px; font-size: 1.05rem; }
+
+/* ====================== PROBLEM STRIP ====================== */
+.rm-aereo .rm-problem-strip {
+  background: var(--navy-950);
+  color: #fff;
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.rm-aereo .rm-problem-strip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(201,169,97,.08), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(28,58,110,.4), transparent 50%);
+  pointer-events: none;
+}
+.rm-aereo .rm-problem-strip .rm-container { position: relative; }
+.rm-aereo .rm-problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.rm-aereo .rm-problem-strip h2 { color: #fff; }
+.rm-aereo .rm-problem-strip h2 em { color: var(--gold-400); }
+.rm-aereo .rm-problem-strip p {
+  color: rgba(255,255,255,.75);
+  font-size: 1.05rem;
+  margin: 24px 0 32px;
+}
+.rm-aereo .rm-problem-strip .rm-eyebrow { color: var(--gold-400); }
+.rm-aereo .rm-problem-strip .rm-eyebrow::before { background: var(--gold-400); }
+.rm-aereo .rm-problem-list { display: grid; gap: 18px; }
+.rm-aereo .rm-problem-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 22px;
+  background: rgba(255,255,255,.04);
+  border-left: 2px solid var(--gold-500);
+  transition: all .3s var(--ease);
+}
+.rm-aereo .rm-problem-list li:hover {
+  background: rgba(255,255,255,.08);
+  transform: translateX(4px);
+}
+.rm-aereo .rm-problem-list svg {
+  width: 24px; height: 24px;
+  color: var(--gold-400);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.rm-aereo .rm-problem-list strong {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 2px;
+}
+.rm-aereo .rm-problem-list span {
+  color: rgba(255,255,255,.65);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+/* ====================== SERVICES ====================== */
+.rm-aereo .rm-services { background: var(--bg-soft); }
+.rm-aereo .rm-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.rm-aereo .rm-service-card {
+  background: #fff;
+  padding: 36px 32px;
+  border-radius: var(--rm-radius);
+  border: 1px solid var(--line);
+  transition: all .4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.rm-aereo .rm-service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--navy-700), var(--gold-500));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+.rm-aereo .rm-service-card:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow: var(--rm-shadow-md);
+}
+.rm-aereo .rm-service-card:hover::before { transform: scaleX(1); }
+.rm-aereo .rm-service-icon {
+  width: 56px; height: 56px;
+  background: var(--navy-50);
+  color: var(--navy-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin-bottom: 24px;
+  transition: all .3s var(--ease);
+}
+.rm-aereo .rm-service-card:hover .rm-service-icon {
+  background: var(--navy-900);
+  color: var(--gold-400);
+}
+.rm-aereo .rm-service-icon svg { width: 28px; height: 28px; }
+.rm-aereo .rm-service-card h3 { margin-bottom: 12px; }
+.rm-aereo .rm-service-card p { font-size: .95rem; line-height: 1.65; }
+.rm-aereo .rm-service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--navy-700);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: gap .3s var(--ease);
+}
+.rm-aereo .rm-service-link:hover { gap: 14px; color: var(--gold-500); }
+
+/* ====================== ABOUT ====================== */
+.rm-aereo .rm-about { padding: 120px 0; background: #fff; }
+.rm-aereo .rm-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: center;
+}
+.rm-aereo .rm-about-visual { position: relative; }
+.rm-aereo .rm-about-img-wrap {
+  aspect-ratio: 3/4;
+  background: var(--navy-100);
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: var(--rm-shadow-lg);
+}
+.rm-aereo .rm-about-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.rm-aereo .rm-about-quote {
+  position: absolute;
+  bottom: -40px;
+  right: -30px;
+  background: var(--gold-500);
+  color: var(--navy-950);
+  padding: 28px 32px;
+  max-width: 320px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  box-shadow: var(--rm-shadow-md);
+}
+.rm-aereo .rm-about-quote::before {
+  content: '"';
+  font-size: 3.5rem;
+  line-height: 0;
+  position: absolute;
+  top: 24px; left: 12px;
+  color: rgba(10,22,40,.2);
+}
+.rm-aereo .rm-about h2 { margin-bottom: 24px; }
+.rm-aereo .rm-about p {
+  margin-bottom: 20px;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+.rm-aereo .rm-about-meta {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rm-aereo .rm-about-meta strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--navy-900);
+  font-weight: 500;
+}
+.rm-aereo .rm-about-meta span {
+  font-size: .85rem;
+  color: var(--muted);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ====================== PROCESS ====================== */
+.rm-aereo .rm-process {
+  background: var(--navy-950);
+  color: #fff;
+  padding: 110px 0;
+  position: relative;
+  overflow: hidden;
+}
+.rm-aereo .rm-process::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,169,97,.08), transparent 50%);
+}
+.rm-aereo .rm-process .rm-container { position: relative; }
+.rm-aereo .rm-process h2 { color: #fff; }
+.rm-aereo .rm-process h2 em { color: var(--gold-400); }
+.rm-aereo .rm-process .rm-section-head p { color: rgba(255,255,255,.7); }
+.rm-aereo .rm-process .rm-eyebrow { color: var(--gold-400); }
+.rm-aereo .rm-process .rm-eyebrow::before { background: var(--gold-400); }
+.rm-aereo .rm-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+}
+.rm-aereo .rm-steps::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,169,97,.4), transparent);
+}
+.rm-aereo .rm-step { text-align: center; position: relative; }
+.rm-aereo .rm-step-num {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  border: 1px solid var(--gold-500);
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold-400);
+  position: relative;
+  z-index: 2;
+}
+.rm-aereo .rm-step h3 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+.rm-aereo .rm-step p {
+  color: rgba(255,255,255,.65);
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+/* ====================== FORM ====================== */
+.rm-aereo .rm-form-section {
+  padding: 120px 0;
+  background: linear-gradient(135deg, #f7f9fc 0%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+}
+.rm-aereo .rm-form-section::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,169,97,.06), transparent 70%);
+  pointer-events: none;
+}
+.rm-aereo .rm-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+.rm-aereo .rm-form-grid h2 { margin-bottom: 20px; }
+.rm-aereo .rm-form-grid > div:first-child p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.rm-aereo .rm-form-bullets { display: grid; gap: 14px; }
+.rm-aereo .rm-form-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: .95rem;
+  color: var(--ink);
+}
+.rm-aereo .rm-form-bullets svg {
+  width: 22px; height: 22px;
+  color: var(--whats-green);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.rm-aereo .rm-form-card {
+  background: #fff;
+  padding: 48px 44px;
+  border-radius: var(--rm-radius-lg);
+  box-shadow: var(--rm-shadow-lg);
+  border-top: 4px solid var(--gold-500);
+  position: relative;
+}
+.rm-aereo .rm-form-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+.rm-aereo .rm-form-card > p {
+  font-size: .92rem;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+.rm-aereo .rm-field { margin-bottom: 18px; }
+.rm-aereo .rm-field label {
+  display: block;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.rm-aereo .rm-field input,
+.rm-aereo .rm-field select,
+.rm-aereo .rm-field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--rm-radius);
+  background: var(--bg-soft);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--ink);
+  transition: all .25s var(--ease);
+}
+.rm-aereo .rm-field input:focus,
+.rm-aereo .rm-field select:focus,
+.rm-aereo .rm-field textarea:focus {
+  outline: none;
+  border-color: var(--navy-700);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(28,58,110,.08);
+}
+.rm-aereo .rm-field textarea { resize: vertical; min-height: 100px; }
+.rm-aereo .rm-form-card .rm-btn-primary {
+  width: 100%;
+  padding: 18px;
+  font-size: .95rem;
+  margin-top: 8px;
+}
+.rm-aereo .rm-form-disclaimer {
+  font-size: .78rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+
+/* ====================== FAQ ====================== */
+.rm-aereo .rm-faq { background: #fff; }
+.rm-aereo .rm-faq-list { max-width: 820px; margin: 0 auto; }
+.rm-aereo .rm-faq-item { border-bottom: 1px solid var(--line); }
+.rm-aereo .rm-faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 28px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  letter-spacing: -.01em;
+  transition: color .3s var(--ease), background-color .3s var(--ease);
+  background: transparent !important;
+  border: 0 !important;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.rm-aereo .rm-faq-question:hover,
+.rm-aereo .rm-faq-question:focus,
+.rm-aereo .rm-faq-question:focus-visible,
+.rm-aereo .rm-faq-question:active {
+  background: rgba(20, 33, 61, .03) !important;
+  color: var(--navy-700) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.rm-aereo .rm-faq-icon {
+  width: 32px; height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .3s var(--ease);
+  position: relative;
+}
+.rm-aereo .rm-faq-icon::before,
+.rm-aereo .rm-faq-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--navy-900);
+  transition: all .3s var(--ease);
+}
+.rm-aereo .rm-faq-icon::before { width: 10px; height: 1.5px; }
+.rm-aereo .rm-faq-icon::after { width: 1.5px; height: 10px; }
+.rm-aereo .rm-faq-item.open .rm-faq-icon {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+}
+.rm-aereo .rm-faq-item.open .rm-faq-icon::before,
+.rm-aereo .rm-faq-item.open .rm-faq-icon::after {
+  background: var(--gold-400);
+}
+.rm-aereo .rm-faq-item.open .rm-faq-icon::after { transform: rotate(90deg); opacity: 0; }
+.rm-aereo .rm-faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .5s var(--ease), padding .5s var(--ease);
+}
+.rm-aereo .rm-faq-answer-inner {
+  padding: 0 0 28px;
+  color: var(--ink-soft);
+  line-height: 1.75;
+  max-width: 90%;
+}
+.rm-aereo .rm-faq-item.open .rm-faq-answer { max-height: 500px; }
+
+/* ====================== FINAL CTA ====================== */
+.rm-aereo .rm-final-cta {
+  padding: 100px 0;
+  background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+  color: #fff;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.rm-aereo .rm-final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(201,169,97,.12), transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(28,58,110,.4), transparent 50%);
+}
+.rm-aereo .rm-final-cta .rm-container { position: relative; }
+.rm-aereo .rm-final-cta h2 {
+  color: #fff;
+  max-width: 720px;
+  margin: 20px auto 20px;
+}
+.rm-aereo .rm-final-cta h2 em { color: var(--gold-400); }
+.rm-aereo .rm-final-cta p {
+  color: rgba(255,255,255,.75);
+  max-width: 560px;
+  margin: 0 auto 40px;
+  font-size: 1.05rem;
+}
+.rm-aereo .rm-final-cta .rm-eyebrow { color: var(--gold-400); }
+.rm-aereo .rm-final-cta .rm-eyebrow::before { background: var(--gold-400); }
+
+/* ====================== FOOTER ====================== */
+.rm-aereo .rm-footer {
+  background: #06101e;
+  color: rgba(255,255,255,.7);
+  padding: 70px 0 30px;
+  font-size: .9rem;
+}
+.rm-aereo .rm-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 50px;
+}
+.rm-aereo .rm-footer .rm-logo { margin-bottom: 20px; }
+.rm-aereo .rm-footer .rm-logo-mark {
+  border-color: rgba(255,255,255,.3);
+  color: #fff;
+}
+.rm-aereo .rm-footer .rm-logo-text strong { color: #fff; }
+.rm-aereo .rm-footer .rm-logo-text span { color: rgba(255,255,255,.5); }
+.rm-aereo .rm-footer-about {
+  line-height: 1.7;
+  color: rgba(255,255,255,.55);
+  margin-bottom: 24px;
+}
+.rm-aereo .rm-footer h4 {
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  margin-bottom: 20px;
+}
+.rm-aereo .rm-footer ul { display: grid; gap: 10px; }
+.rm-aereo .rm-footer ul a {
+  color: rgba(255,255,255,.6);
+  transition: color .2s var(--ease);
+}
+.rm-aereo .rm-footer ul a:hover { color: var(--gold-400); }
+.rm-aereo .rm-footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.rm-aereo .rm-footer-contact svg {
+  width: 16px; height: 16px;
+  color: var(--gold-400);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.rm-aereo .rm-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: .8rem;
+  color: rgba(255,255,255,.4);
+}
+.rm-aereo .rm-footer-bottom .rm-oab { font-style: italic; }
+
+/* ====================== WHATSAPP FLOAT ====================== */
+.rm-aereo .rm-whats-float {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 60px; height: 60px;
+  background: var(--whats-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 28px -8px rgba(37,211,102,.6);
+  z-index: 9998;
+  animation: rmPulseRing 2.4s infinite;
+  transition: transform .3s var(--ease);
+}
+.rm-aereo .rm-whats-float:hover { transform: scale(1.08); }
+.rm-aereo .rm-whats-float svg {
+  width: 32px; height: 32px;
+  color: #fff;
+}
+
+.rm-aereo .rm-about-oabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.rm-aereo .rm-oab-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--navy-700);
+  background: var(--navy-50);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  line-height: 1;
+}
+.rm-aereo .rm-footer-oabs { display: grid; gap: 8px; }
+.rm-aereo .rm-footer-oabs li {
+  font-size: .82rem;
+  color: rgba(255,255,255,.65);
+  font-variant-numeric: tabular-nums;
+}
+.rm-aereo .rm-footer-oabs li strong {
+  color: var(--gold-400);
+  font-weight: 600;
+  margin-right: 6px;
+}
+.rm-aereo .rm-cnpj {
+  font-size: .8rem;
+  color: rgba(255,255,255,.4);
+  margin-top: 14px;
+  letter-spacing: .03em;
+}
+
+/* ====================== ANIMATIONS ====================== */
+@keyframes rmFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rmPulseRing {
+  0%, 100% { box-shadow: 0 12px 28px -8px rgba(37,211,102,.6), 0 0 0 0 rgba(37,211,102,.5); }
+  50%      { box-shadow: 0 12px 28px -8px rgba(37,211,102,.6), 0 0 0 14px rgba(37,211,102,0); }
+}
+.rm-aereo .rm-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.rm-aereo .rm-reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width: 1024px) {
+  .rm-aereo .rm-hero-grid,
+  .rm-aereo .rm-about-grid,
+  .rm-aereo .rm-form-grid,
+  .rm-aereo .rm-problem-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .rm-aereo .rm-services-grid { grid-template-columns: repeat(2, 1fr); }
+  .rm-aereo .rm-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+  .rm-aereo .rm-steps::before { display: none; }
+  .rm-aereo .rm-footer-grid { grid-template-columns: 1fr 1fr; }
+  .rm-aereo .rm-hero-decoration,
+  .rm-aereo .rm-about-quote { display: none; }
+  .rm-aereo .rm-hero-reviews-link { left: 16px; }
+
+  .rm-aereo .rm-header-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .rm-aereo .rm-nav { display: none; }
+  .rm-aereo .rm-header-cta .rm-btn { display: none; }
+  .rm-aereo .rm-menu-toggle { display: flex; }
+  .rm-aereo .rm-nav.mobile-open {
+    display: flex;
+    position: fixed;
+    top: 78px; left: 0; right: 0;
+    background: #fff;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 24px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--rm-shadow-md);
+  }
+  .rm-aereo .rm-nav.mobile-open a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+  .rm-aereo .rm-nav.mobile-open a:last-child { border-bottom: none; }
+}
+@media (max-width: 720px) {
+  .rm-aereo .rm-section { padding: 70px 0; }
+  .rm-aereo .rm-hero { padding: 130px 0 70px; }
+  .rm-aereo .rm-services-grid { grid-template-columns: 1fr; }
+  .rm-aereo .rm-footer-grid { grid-template-columns: 1fr; gap: 36px; }
+  .rm-aereo .rm-form-card { padding: 32px 24px; }
+  .rm-aereo .rm-hero-trust { gap: 24px; }
+  .rm-aereo .rm-trust-num { font-size: 1.6rem; }
+  .rm-aereo .rm-hero-reviews-link { left: 0; bottom: 0; width: 280px; }
+  .rm-aereo .rm-hero-reviews-link .rm-hero-reviews { padding: 14px 18px; }
+  .rm-aereo .rm-hero-reviews-link .rm-hero-reviews-track { height: 78px; }
+  .rm-aereo .rm-hero-reviews-link .rm-hero-review p { font-size: 12px; }
+  .rm-aereo .rm-whats-float { width: 54px; height: 54px; bottom: 20px; right: 20px; }
+}
+</style>
+
+
+<!-- ============================================================
+     CONTEÚDO DA LANDING
+     ============================================================ -->
+<div class="rm-aereo">
+
+  <!-- ========== HEADER ========== -->
+  <header class="rm-header" id="rm-header">
+    <div class="rm-container rm-header-inner">
+      <a href="#rm-home" class="rm-logo" aria-label="Silva Oliveira Advocacia">
+        <div class="rm-logo-mark">SO</div>
+        <div class="rm-logo-text">
+          <strong>Silva Oliveira</strong>
+          <span>Advocacia Estratégica</span>
+        </div>
+      </a>
+
+      <nav class="rm-nav" id="rm-nav">
+        <a href="#rm-problema">O Problema</a>
+        <a href="#rm-servicos">Atuação</a>
+        <a href="#rm-sobre">O Escritório</a>
+        <a href="#rm-processo">Como Funciona</a>
+        <a href="#rm-faq">Dúvidas</a>
+      </nav>
+
+      <div class="rm-header-cta">
+        <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Gostaria%20de%20analisar%20meu%20caso%20de%20Direito%20do%20Passageiro%20Aéreo." class="rm-btn rm-btn-primary" target="_blank" rel="noopener">Falar Agora</a>
+        <button class="rm-menu-toggle" id="rm-menu-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="rm-hero" id="rm-home">
+    <div class="rm-container rm-hero-grid">
+      <div class="rm-hero-copy">
+        <span class="rm-eyebrow">Direito do Passageiro Aéreo</span>
+        <h1>
+          Seu voo virou transtorno.
+          <em>O direito ao seu lado começa aqui.</em>
+        </h1>
+        <p class="rm-hero-lead">
+          Atrasos, cancelamentos, overbooking, extravio de bagagem e perda de conexão são falhas
+          recorrentes — e a lei brasileira ampara o passageiro. Tenha seu caso analisado por um
+          escritório especializado, com atuação consolidada em todo o Brasil.
+        </p>
+        <div class="rm-hero-cta">
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Gostaria%20de%20analisar%20meu%20caso%20de%20Direito%20do%20Passageiro%20Aéreo." class="rm-btn rm-btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.768.967-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Analisar meu caso agora
+          </a>
+          <a href="#rm-servicos" class="rm-btn rm-btn-outline">Conhecer Atuação</a>
+        </div>
+        <div class="rm-hero-trust">
+          <div class="rm-trust-item">
+            <div class="rm-trust-num">23<sup>+</sup></div>
+            <div class="rm-trust-label">Estados atendidos</div>
+          </div>
+          <div class="rm-trust-item">
+            <div class="rm-trust-num">100%</div>
+            <div class="rm-trust-label">Atendimento digital</div>
+          </div>
+          <div class="rm-trust-item">
+            <div class="rm-trust-num">5.0<sup>★</sup></div>
+            <div class="rm-trust-label">Avaliação no Google</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-hero-visual">
+        <div class="rm-hero-decoration" aria-hidden="true"></div>
+        <div class="rm-hero-img-wrap">
+          <!-- TROCAR: imagem de aeroporto / passageiro / avião -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="%23e5e7eb"/><text x="50%25" y="50%25" font-family="sans-serif" font-size="28" fill="%236b7280" text-anchor="middle" dominant-baseline="middle">Foto Placeholder</text></svg>" alt="Dr. João Macena - Silva Oliveira Advocacia Estratégica" loading="eager" />
+        </div>
+        <a class="rm-hero-reviews-link" href="https://www.google.com/search?q=Rodrigues+Macena+Advocacia+Estrat%C3%A9gica" target="_blank" rel="noopener" aria-label="Ver avaliações no Google">
+          <div class="rm-hero-reviews">
+            <div class="rm-hero-reviews-header">
+              <span class="rm-hero-reviews-stars">★★★★★</span>
+              <span class="rm-hero-reviews-badge">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Google
+              </span>
+            </div>
+            <div class="rm-hero-reviews-track">
+              
+              <div class="rm-hero-review active">
+                <p>&ldquo;Resolveram meu caso de cancelamento de voo rapidamente...&rdquo;</p>
+                <span class="rm-hero-review-author">Roberto A. · há 2 semanas</span>
+              </div>
+              <div class="rm-hero-review">
+                <p>&ldquo;Rapidez, eficiência e segurança na entrega do seu caso.&rdquo;</p>
+                <span class="rm-hero-review-author">Gabriel C. · há 7 meses</span>
+              </div>
+              <div class="rm-hero-review">
+                <p>&ldquo;Excelente atendimento do Dr. João Macena. Muito profissional, atencioso e eficiente na condução do meu caso. Sempre prestou esclarecimentos com clareza e agilidade.&rdquo;</p>
+                <span class="rm-hero-review-author">F. S. · há 2 semanas</span>
+              </div>
+              <div class="rm-hero-review">
+                <p>&ldquo;Excelente profissiona, atendimento rápido, direto ao ponto e com todos os detalhes. Só agradecer e recomendar pelo excelente trabalho. Recebi em tempo record um processo que nem acreditava mais&rdquo;</p>
+                <span class="rm-hero-review-author">Carlos · há 2 semanas</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEMA ========== -->
+  <section class="rm-problem-strip" id="rm-problema">
+    <div class="rm-container rm-problem-grid">
+      <div>
+        <span class="rm-eyebrow">Reconheça seu caso</span>
+        <h2 class="rm-section-title">
+          Toda viagem deveria terminar bem.
+          <em>Quando não termina, existem direitos.</em>
+        </h2>
+        <p>
+          A relação entre passageiro e companhia aérea é regulada pelo Código de Defesa do
+          Consumidor, pela Resolução 400/2016 da ANAC e por tratados internacionais. Falhas
+          operacionais não são caso fortuito — são responsabilidade da empresa aérea.
+        </p>
+        <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Gostaria%20de%20analisar%20meu%20caso%20de%20Direito%20do%20Passageiro%20Aéreo." class="rm-btn rm-btn-light" target="_blank" rel="noopener">Quero analisar meu caso</a>
+      </div>
+      <ul class="rm-problem-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <strong>Aguardou horas no aeroporto</strong>
+            <span>Sem informação, sem suporte, sem alternativa.</span>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <strong>Recebeu um cancelamento sem aviso</strong>
+            <span>Reunião desmarcada, viagem comprometida, compromissos perdidos.</span>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <div>
+            <strong>Bagagem extraviada, danificada ou violada</strong>
+            <span>Pertences essenciais desaparecidos no meio da viagem.</span>
+          </div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"/></svg>
+          <div>
+            <strong>Foi impedido de embarcar por overbooking</strong>
+            <span>Mais passagens vendidas do que assentos disponíveis.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== SERVIÇOS ========== -->
+  <section class="rm-section rm-services" id="rm-servicos">
+    <div class="rm-container">
+      <div class="rm-section-head">
+        <span class="rm-eyebrow">Áreas de atuação</span>
+        <h2 class="rm-section-title">Atuação especializada em <em>cada cenário do transporte aéreo</em></h2>
+        <p>Cada situação tem fundamentos legais e estratégias processuais próprias. Conheça onde podemos atuar pelo seu caso.</p>
+      </div>
+
+      <div class="rm-services-grid">
+        <article class="rm-service-card">
+          <div class="rm-service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Atraso de voo</h3>
+          <p>Atrasos significativos podem configurar falha na prestação do serviço, com direito à assistência material e, conforme o caso concreto, à reparação por danos.</p>
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Tive%20atraso%20no%20meu%20voo." class="rm-service-link" target="_blank" rel="noopener">Analisar caso →</a>
+        </article>
+
+        <article class="rm-service-card">
+          <div class="rm-service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <h3>Cancelamento de voo</h3>
+          <p>Cancelamentos sem comunicação prévia adequada geram direito à reacomodação, reembolso integral e podem ensejar reparação por prejuízos comprovados.</p>
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Meu%20voo%20foi%20cancelado." class="rm-service-link" target="_blank" rel="noopener">Analisar caso →</a>
+        </article>
+
+        <article class="rm-service-card">
+          <div class="rm-service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Overbooking</h3>
+          <p>A prática de vender mais passagens que assentos disponíveis é vedada. O passageiro preterido tem direito à reacomodação imediata e à compensação prevista em norma.</p>
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Fui%20impedido%20de%20embarcar%20por%20overbooking." class="rm-service-link" target="_blank" rel="noopener">Analisar caso →</a>
+        </article>
+
+        <article class="rm-service-card">
+          <div class="rm-service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3>Extravio e dano de bagagem</h3>
+          <p>Bagagem extraviada, danificada ou violada é falha grave de serviço. Há regramento específico para indenização tanto em voos domésticos quanto internacionais.</p>
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Tive%20problema%20com%20minha%20bagagem." class="rm-service-link" target="_blank" rel="noopener">Analisar caso →</a>
+        </article>
+
+        <article class="rm-service-card">
+          <div class="rm-service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Perda de conexão</h3>
+          <p>Quando a perda de conexão decorre de falha da companhia, há obrigação de reacomodação, assistência material e, conforme o caso, reparação por danos.</p>
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Perdi%20minha%20conexão%20de%20voo." class="rm-service-link" target="_blank" rel="noopener">Analisar caso →</a>
+        </article>
+
+        <article class="rm-service-card">
+          <div class="rm-service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <h3>Recusa de embarque</h3>
+          <p>Recusa de embarque por motivos não imputáveis ao passageiro configura conduta abusiva. Há regramento específico de compensação e reacomodação.</p>
+          <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Fui%20recusado%20no%20embarque." class="rm-service-link" target="_blank" rel="noopener">Analisar caso →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOBRE ========== -->
+  <section class="rm-about" id="rm-sobre">
+    <div class="rm-container rm-about-grid">
+      <div class="rm-about-visual">
+        <div class="rm-about-img-wrap">
+          <!-- TROCAR: foto profissional do Dr. João Macena -->
+          <img src="data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="%23e5e7eb"/><text x="50%25" y="50%25" font-family="sans-serif" font-size="28" fill="%236b7280" text-anchor="middle" dominant-baseline="middle">Foto Placeholder</text></svg>" alt="Dr. João Macena - Advogado Sócio Fundador" />
+        </div>
+        <div class="rm-about-quote">Confiabilidade, dedicação e técnica jurídica em cada caso.</div>
+      </div>
+      <div>
+        <span class="rm-eyebrow">Quem conduz seu caso</span>
+        <h2 class="rm-section-title">Um escritório construído com <em>técnica e proximidade.</em></h2>
+        <p>
+          <strong>Silva Oliveira Advocacia Estratégica</strong> atua na defesa dos direitos
+          do passageiro aéreo, conduzindo processos com profundidade técnica e atendimento
+          personalizado. Cada caso é tratado em sua singularidade, com análise jurídica
+          criteriosa e estratégia processual definida em conjunto com o cliente.
+        </p>
+        <p>
+          Atuação digital, transparente e ágil. Comunicação direta com o cliente por canais
+          oficiais, com registro completo de cada etapa do processo. Acompanhamento
+          constante até o desfecho.
+        </p>
+        <div class="rm-about-meta">
+          <strong>Dr. João Silva Oliveira</strong>
+          <span>Sócio Fundador · Inscrito em 6 estados</span>
+          <div class="rm-about-oabs">
+            <span class="rm-oab-tag">OAB/GO 00.000</span>
+            <span class="rm-oab-tag">OAB/DF 00.000</span>
+            <span class="rm-oab-tag">OAB/SP 000.000</span>
+            <span class="rm-oab-tag">OAB/SC 00.000</span>
+            <span class="rm-oab-tag">OAB/PE 00.000</span>
+            <span class="rm-oab-tag">OAB/RJ 000.000</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESSO ========== -->
+  <section class="rm-process" id="rm-processo">
+    <div class="rm-container">
+      <div class="rm-section-head">
+        <span class="rm-eyebrow">Como funciona</span>
+        <h2 class="rm-section-title">Do primeiro contato à resolução — <em>sem burocracia.</em></h2>
+        <p>Um caminho claro, conduzido com transparência em cada etapa.</p>
+      </div>
+      <div class="rm-steps">
+        <div class="rm-step">
+          <div class="rm-step-num">01</div>
+          <h3>Contato</h3>
+          <p>Você nos envia uma mensagem pelo WhatsApp descrevendo brevemente o ocorrido.</p>
+        </div>
+        <div class="rm-step">
+          <div class="rm-step-num">02</div>
+          <h3>Análise</h3>
+          <p>Avaliamos a documentação e a viabilidade jurídica do seu caso, sem compromisso.</p>
+        </div>
+        <div class="rm-step">
+          <div class="rm-step-num">03</div>
+          <h3>Estratégia</h3>
+          <p>Definimos a estratégia processual e a melhor via para a defesa dos seus direitos.</p>
+        </div>
+        <div class="rm-step">
+          <div class="rm-step-num">04</div>
+          <h3>Acompanhamento</h3>
+          <p>Você acompanha o andamento do processo com comunicação direta e digital.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FORM ========== -->
+  <section class="rm-form-section" id="rm-contato">
+    <div class="rm-container rm-form-grid">
+      <div>
+        <span class="rm-eyebrow">Análise sem compromisso</span>
+        <h2 class="rm-section-title">Conte o que aconteceu. <em>Avaliamos seu caso.</em></h2>
+        <p>Preencha o formulário e seu relato será enviado diretamente para nossa equipe pelo WhatsApp, com mensagem pré-formatada. Resposta no mesmo dia útil.</p>
+        <ul class="rm-form-bullets">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Atendimento por advogado, sem intermediação comercial.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Análise da viabilidade jurídica antes de qualquer compromisso.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Atuação em todo o território nacional, 100% digital.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sigilo profissional garantido em todo o atendimento.</li>
+        </ul>
+      </div>
+
+      <form class="rm-form-card" id="rm-lead-form" novalidate>
+        <h3>Análise do seu caso</h3>
+        <p>Tempo estimado: 1 minuto.</p>
+
+        <div class="rm-field">
+          <label for="rm-nome">Nome completo</label>
+          <input type="text" id="rm-nome" name="nome" required autocomplete="name" placeholder="Seu nome" />
+        </div>
+        <div class="rm-field">
+          <label for="rm-telefone">WhatsApp (com DDD)</label>
+          <input type="tel" id="rm-telefone" name="telefone" required autocomplete="tel" placeholder="(62) 99999-9999" />
+        </div>
+        <div class="rm-field">
+          <label for="rm-situacao">Qual é a sua situação?</label>
+          <select id="rm-situacao" name="situacao" required>
+            <option value="">Selecione...</option>
+            <option>Atraso de voo</option>
+            <option>Cancelamento de voo</option>
+            <option>Overbooking</option>
+            <option>Extravio de bagagem</option>
+            <option>Dano à bagagem</option>
+            <option>Perda de conexão</option>
+            <option>Recusa de embarque</option>
+            <option>Outro problema com voo</option>
+          </select>
+        </div>
+        <div class="rm-field">
+          <label for="rm-descricao">Descreva brevemente o ocorrido</label>
+          <textarea id="rm-descricao" name="descricao" required placeholder="Conte o que aconteceu, data do voo, companhia aérea, trajeto..."></textarea>
+        </div>
+
+        <button type="submit" class="rm-btn rm-btn-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.768.967-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar para o WhatsApp
+        </button>
+        <p class="rm-form-disclaimer">Ao enviar, você concorda em ser contatado pela equipe do escritório. Seus dados são tratados conforme a LGPD.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="rm-section rm-faq" id="rm-faq">
+    <div class="rm-container">
+      <div class="rm-section-head">
+        <span class="rm-eyebrow">Dúvidas frequentes</span>
+        <h2 class="rm-section-title">Antes de qualquer coisa, <em>esclareça suas dúvidas.</em></h2>
+      </div>
+      <div class="rm-faq-list">
+        <div class="rm-faq-item">
+          <button class="rm-faq-question" type="button">
+            O que caracteriza atraso significativo de voo?
+            <span class="rm-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="rm-faq-answer"><div class="rm-faq-answer-inner">
+            A Resolução 400/2016 da ANAC prevê obrigações de assistência material conforme o tempo
+            de atraso (a partir de 1, 2 e 4 horas). Já o entendimento dos tribunais sobre eventual
+            reparação por danos varia caso a caso. Avaliamos a configuração específica do seu caso
+            antes de qualquer encaminhamento.
+          </div></div>
+        </div>
+        <div class="rm-faq-item">
+          <button class="rm-faq-question" type="button">
+            Quanto tempo tenho para buscar meus direitos após o ocorrido?
+            <span class="rm-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="rm-faq-answer"><div class="rm-faq-answer-inner">
+            Os prazos variam conforme a natureza do pedido e se o voo foi doméstico ou
+            internacional. Em casos internacionais, há prazos próprios definidos por
+            convenções internacionais. Por isso, recomenda-se buscar orientação jurídica
+            o quanto antes.
+          </div></div>
+        </div>
+        <div class="rm-faq-item">
+          <button class="rm-faq-question" type="button">
+            O atendimento é realmente todo digital?
+            <span class="rm-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="rm-faq-answer"><div class="rm-faq-answer-inner">
+            Sim. Todo o atendimento é realizado por canais digitais, principalmente WhatsApp,
+            o que garante agilidade, registro completo das interações e atendimento de
+            clientes em qualquer região do país sem necessidade de deslocamento.
+          </div></div>
+        </div>
+        <div class="rm-faq-item">
+          <button class="rm-faq-question" type="button">
+            Quais documentos preciso reunir?
+            <span class="rm-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="rm-faq-answer"><div class="rm-faq-answer-inner">
+            Os documentos básicos costumam ser: bilhete/passagem, cartão de embarque, comprovantes
+            de gastos adicionais (alimentação, hospedagem, transporte), comunicações com a
+            companhia aérea e protocolos de reclamação. Na análise inicial, indicamos
+            exatamente o que será necessário para o seu caso.
+          </div></div>
+        </div>
+        <div class="rm-faq-item">
+          <button class="rm-faq-question" type="button">
+            Vocês atuam em voos internacionais?
+            <span class="rm-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="rm-faq-answer"><div class="rm-faq-answer-inner">
+            Sim, atuamos em voos internacionais, observando o regramento próprio aplicável,
+            como a Convenção de Montreal e a legislação brasileira de proteção ao consumidor,
+            conforme o caso concreto.
+          </div></div>
+        </div>
+        <div class="rm-faq-item">
+          <button class="rm-faq-question" type="button">
+            Como acompanho o andamento do meu processo?
+            <span class="rm-faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="rm-faq-answer"><div class="rm-faq-answer-inner">
+            Você é informado a cada movimentação relevante, por meio do canal digital escolhido.
+            Mantemos histórico completo das comunicações e prestamos esclarecimentos sempre
+            que necessário ao longo do processo.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FINAL CTA ========== -->
+  <section class="rm-final-cta">
+    <div class="rm-container">
+      <span class="rm-eyebrow">O próximo passo é seu</span>
+      <h2>Se o seu voo causou prejuízos, <em>existe um caminho jurídico.</em></h2>
+      <p>Converse com nossa equipe e tenha seu caso avaliado por um escritório especializado.</p>
+      <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Gostaria%20de%20analisar%20meu%20caso%20de%20Direito%20do%20Passageiro%20Aéreo." class="rm-btn rm-btn-primary" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.768.967-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar com o escritório
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="rm-footer">
+    <div class="rm-container">
+      <div class="rm-footer-grid">
+        <div>
+          <div class="rm-logo">
+            <div class="rm-logo-mark">SO</div>
+            <div class="rm-logo-text">
+              <strong>Silva Oliveira</strong>
+              <span>Advocacia Estratégica</span>
+            </div>
+          </div>
+          <p class="rm-footer-about">Escritório de advocacia com atuação especializada em Direito do Passageiro Aéreo, atendendo clientes em todo o território nacional de forma digital.</p>
+          <p class="rm-cnpj">CNPJ XX.XXX.XXX/XXXX-XX</p>
+        </div>
+        <div>
+          <h4>Atuação</h4>
+          <ul>
+            <li><a href="#rm-servicos">Atraso de voo</a></li>
+            <li><a href="#rm-servicos">Cancelamento</a></li>
+            <li><a href="#rm-servicos">Overbooking</a></li>
+            <li><a href="#rm-servicos">Extravio de bagagem</a></li>
+            <li><a href="#rm-servicos">Perda de conexão</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Inscrições OAB</h4>
+          <ul class="rm-footer-oabs">
+            <li><strong>GO</strong> 00.000</li>
+            <li><strong>DF</strong> 00.000</li>
+            <li><strong>SP</strong> 000.000</li>
+            <li><strong>SC</strong> 00.000</li>
+            <li><strong>PE</strong> 00.000</li>
+            <li><strong>RJ</strong> 000.000</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul class="rm-footer-contact">
+            <li>
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.768.967-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              <a href="https://api.whatsapp.com/send?phone=5562999991111" target="_blank" rel="noopener">(62) 99999-1111</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <a href="https://www.instagram.com/escritorio.exemplo" target="_blank" rel="noopener">@escritorio.exemplo</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <a href="https://www.google.com/search?q=Rodrigues+Macena+Advocacia+Estrat%C3%A9gica" target="_blank" rel="noopener">Avaliações no Google</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Goiânia — GO · Atuação em todo o Brasil</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="rm-footer-bottom">
+        <span>© 2025 Silva Oliveira Advocacia Estratégica · Todos os direitos reservados.</span>
+        <span class="rm-oab">Dr. João Silva Oliveira · OAB/GO 00.000</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== WHATSAPP FLOAT ========== -->
+  <a href="https://api.whatsapp.com/send?phone=5562999991111&text=Olá!%20Gostaria%20de%20analisar%20meu%20caso%20de%20Direito%20do%20Passageiro%20Aéreo." class="rm-whats-float" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.768.967-.942 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+</div><!-- /.rm-aereo -->
+
+
+<!-- ============================================================
+     SCRIPT — IIFE para não vazar nada e não conflitar com jQuery/WP
+     ============================================================ -->
+<script>
+(function(){
+  'use strict';
+  var root = document.querySelector('.rm-aereo');
+  if (!root) return;
+
+  // ---------- Header scrolled state ----------
+  var header = root.querySelector('#rm-header');
+  function onScroll() {
+    if (!header) return;
+    if (window.scrollY > 20) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ---------- Mobile menu ----------
+  var menuToggle = root.querySelector('#rm-menu-toggle');
+  var nav = root.querySelector('#rm-nav');
+  if (menuToggle && nav) {
+    menuToggle.addEventListener('click', function () {
+      menuToggle.classList.toggle('open');
+      nav.classList.toggle('mobile-open');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menuToggle.classList.remove('open');
+        nav.classList.remove('mobile-open');
+      });
+    });
+  }
+
+  // ---------- FAQ accordion ----------
+  root.querySelectorAll('.rm-faq-item').forEach(function (item) {
+    var q = item.querySelector('.rm-faq-question');
+    if (!q) return;
+    q.addEventListener('click', function () {
+      var isOpen = item.classList.contains('open');
+      root.querySelectorAll('.rm-faq-item').forEach(function (i) { i.classList.remove('open'); });
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // ---------- Reveal on scroll ----------
+  var reveals = root.querySelectorAll('.rm-service-card, .rm-step, .rm-problem-list li, .rm-faq-item, .rm-form-card, .rm-about-grid > div');
+  reveals.forEach(function (el) { el.classList.add('rm-reveal'); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e, i) {
+        if (e.isIntersecting) {
+          setTimeout(function () { e.target.classList.add('in'); }, i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // ---------- Lead form -> WhatsApp ----------
+  var form = root.querySelector('#rm-lead-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = v; });
+      if (!data.nome || !data.telefone || !data.situacao || !data.descricao) {
+        alert('Por favor preencha nome, WhatsApp, situação e descrição.');
+        return;
+      }
+      var msg =
+        '*Análise de caso — Direito do Passageiro Aéreo*\n\n' +
+        '*Nome:* ' + data.nome + '\n' +
+        '*WhatsApp:* ' + data.telefone + '\n' +
+        '*Situação:* ' + data.situacao + '\n\n' +
+        '*Descrição:*\n' + data.descricao + '\n\n' +
+        '— Enviado pelo site escritorio-exemplo.com.br';
+      var url = 'https://api.whatsapp.com/send?phone=5562999991111&text=' + encodeURIComponent(msg);
+      window.open(url, '_blank');
+    });
+  }
+
+  // Hero reviews carousel
+  var reviews = root.querySelectorAll('.rm-hero-review');
+  if (reviews.length > 1) {
+    var ri = 0;
+    setInterval(function(){
+      reviews.forEach(function(el){ el.classList.remove('active'); });
+      ri = (ri + 1) % reviews.length;
+      reviews[ri].classList.add('active');
+    }, 4500);
+  }
+
+})();
+</script>
