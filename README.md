@@ -4,7 +4,7 @@ Case study de um projeto freelance entregue em produção: site institucional + 
 
 Este repositório contém a **versão anonimizada** do código entregue — identificadores do cliente real foram substituídos por placeholders mantendo intacta toda a arquitetura, CSS, decisões técnicas e markup. O deploy em produção, público, está citado no meu currículo.
 
-![Hero da home](hero-home.png)
+![Hero da home](hero-advocacia-case-study.png)
 
 ## Contexto
 
